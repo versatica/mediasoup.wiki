@@ -1,6 +1,4 @@
-## RTCP reception
-
-### RTCP representation `RTC::RTCP::Packet`
+## RTCP representation `RTC::RTCP::Packet`
 
 Base class for RTCP packet representation.
 
@@ -16,9 +14,9 @@ which will be `NULL` for the last packet of the compound RTCP packet.
 * ...
 
 
-### RTCP generation
+## RTCP generation
 
-#### RTCP Receiver Reports
+### RTCP Receiver Reports
 
 Upon RTP reception, `RTC::RtpReceiver` maintains the received RTP counters and statistics.
 
@@ -34,7 +32,7 @@ Upon RTP reception, `RTC::RtpReceiver` maintains the received RTP counters and s
 This information is updated on every incoming RTP packet and serves to generate the Receiver Reports.
 
 
-#### RTCP Sender Reports
+### RTCP Sender Reports
 
 `RTC::RtpSender` maintains the sent RTP counters:
 
@@ -44,7 +42,7 @@ This information is updated on every incoming RTP packet and serves to generate 
 This information is updated on every outgoing RTP packet and serves to generate the Sender Reports.
 
 
-### Incoming RTCP processing
+## Incoming RTCP processing
 
 * `RTC::Peer:onRtcpPacket(RTC::RtcpPacket* packet)`
  
