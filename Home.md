@@ -1,2 +1,2 @@
-* [RTP parameters and capabilities handling](RtpParametersAndCapabilities)
-* [RTCP processing](RTCP)
+* [RTP Parameters and Capabilities](RtpParametersAndCapabilities)
+* [RTCP](RTCP)
