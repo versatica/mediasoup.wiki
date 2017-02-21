@@ -24,7 +24,7 @@
 * [ ] [draft-aboba-avtcore-sfu-rtp](https://tools.ietf.org/html/draft-aboba-avtcore-sfu-rtp): Codec-Independent Selective Forwarding
 
 
-### Other resources
+## Resources
 
 * [Bandwidth Estimation in WebRTC (and the new Sender Side BWE)](http://www.rtcbits.com/2017/01/bandwidth-estimation-in-webrtc-and-new.html)
 * [Jitsi videobridge - RTCP termination](https://github.com/jitsi/jitsi-videobridge/blob/master/doc/rtcp-termination.md)
