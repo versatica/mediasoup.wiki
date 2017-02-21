@@ -1,4 +1,4 @@
-## RTCP specs
+## Specifications
 
 * [ ] [RFC 3550](https://tools.ietf.org/html/rfc3550): RTP: A Transport Protocol for Real-Time Applications
 * [ ] [RFC 3551](https://tools.ietf.org/html/rfc3551): RTP Profile for Audio and Video Conferences with Minimal Control
