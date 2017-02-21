@@ -1,4 +1,4 @@
-## Simulcast & SVC specs
+## Specifications
 
 * [ ] [RFC 6190](https://tools.ietf.org/html/rfc6190): RTP Payload Format for Scalable Video Coding (H264-SVC)
 * [ ] [draft-ietf-mmusic-sdp-simulcast](https://tools.ietf.org/html/draft-ietf-mmusic-sdp-simulcast): Using Simulcast in SDP and RTP Sessions
