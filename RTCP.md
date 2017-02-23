@@ -1,11 +1,11 @@
 ## Specifications
 
-* [ ] [RFC 3550](https://tools.ietf.org/html/rfc3550): RTP: A Transport Protocol for Real-Time Applications
-* [ ] [RFC 3551](https://tools.ietf.org/html/rfc3551): RTP Profile for Audio and Video Conferences with Minimal Control
-* [ ] [RFC 3556](https://tools.ietf.org/html/rfc3556): SDP Bandwidth Modifiers for RTCP Bandwidth
+* [x] [RFC 3550](https://tools.ietf.org/html/rfc3550): RTP: A Transport Protocol for Real-Time Applications
+* [x] [RFC 3551](https://tools.ietf.org/html/rfc3551): RTP Profile for Audio and Video Conferences with Minimal Control
+* [x] [RFC 3556](https://tools.ietf.org/html/rfc3556): SDP Bandwidth Modifiers for RTCP Bandwidth
 * [ ] [RFC 4585](https://tools.ietf.org/html/rfc4585): Extended RTP Profile for RTCP-Based Feedback (RTP/AVPF)
 * [ ] [RFC 5104](https://tools.ietf.org/html/rfc5104): Codec Control Messages in the RTP Audio-Visual Profile with Feedback (AVPF)
-* [ ] [RFC 5506](https://tools.ietf.org/html/rfc5506): Support for Reduced-Size RTCP
+* [x] [RFC 5506](https://tools.ietf.org/html/rfc5506): Support for Reduced-Size RTCP
 * [ ] [RFC 5760](https://tools.ietf.org/html/rfc5760): RTP Control Protocol (RTCP) Extensions for Single-Source Multicast Sessions with Unicast Feedback
 * [ ] [RFC 5968](https://tools.ietf.org/html/rfc5968): Guidelines for Extending RTCP
 * [ ] [RFC 6051](https://tools.ietf.org/html/rfc6051): Rapid Synchronisation of RTP Flows
