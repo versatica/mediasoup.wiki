@@ -7,3 +7,7 @@
 * [ ] [draft-ietf-avtext-rid](https://tools.ietf.org/html/draft-ietf-avtext-rid): RTP Stream Identifier Source Description (SDES) 
 * [ ] [draft-aboba-avtcore-sfu-rtp](https://tools.ietf.org/html/draft-aboba-avtcore-sfu-rtp): Codec-Independent Selective Forwarding
 
+## Resources
+
+* [Firefox 47a0 (2016-02-01) WebRTC SImulcast SDP sample](https://gist.github.com/voluntas/088bc3cc62094730647b)
+
