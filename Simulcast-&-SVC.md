@@ -9,5 +9,6 @@
 
 ## Resources
 
+* [Simulcast in Jitis](https://github.com/jitsi/jitsi-videobridge/blob/master/doc/simulcast.md)
 * [Firefox 47a0 (2016-02-01) WebRTC SImulcast SDP sample](https://gist.github.com/voluntas/088bc3cc62094730647b)
 
