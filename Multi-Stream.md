@@ -9,4 +9,5 @@
 
 ## Resources
 
+* [Firefox multistream and renegotiation for Jitsi Videobridge](https://hacks.mozilla.org/2015/06/firefox-multistream-and-renegotiation-for-jitsi-videobridge/)
 * https://lists.w3.org/Archives/Public/public-ortc/2016Apr/0020.html
