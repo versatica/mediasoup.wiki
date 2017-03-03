@@ -10,5 +10,6 @@
 ## Resources
 
 * [Simulcast in Jitis](https://github.com/jitsi/jitsi-videobridge/blob/master/doc/simulcast.md)
-* [Firefox 47a0 (2016-02-01) WebRTC SImulcast SDP sample](https://gist.github.com/voluntas/088bc3cc62094730647b)
+* [webrtcH4cKS: Optimizing video quality using Simulcast (Oscar Divorra)](https://webrtchacks.com/sfu-simulcast/)
+* [Firefox 47a0 (2016-02-01) WebRTC Simulcast SDP sample](https://gist.github.com/voluntas/088bc3cc62094730647b)
 
