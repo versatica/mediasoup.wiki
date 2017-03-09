@@ -6,6 +6,7 @@
 * [ ] [RFC 4585](https://tools.ietf.org/html/rfc4585): Extended RTP Profile for RTCP-Based Feedback (RTP/AVPF)
 * [ ] [RFC 5104](https://tools.ietf.org/html/rfc5104): Codec Control Messages in the RTP Audio-Visual Profile with Feedback (AVPF)
 * [x] [RFC 5506](https://tools.ietf.org/html/rfc5506): Support for Reduced-Size RTCP
+* [x] [RFC 5576](https://tools.ietf.org/html/rfc5576): Source-Specific Media Attributes in the SDP
 * [ ] [RFC 5760](https://tools.ietf.org/html/rfc5760): RTP Control Protocol (RTCP) Extensions for Single-Source Multicast Sessions with Unicast Feedback
 * [ ] [RFC 5968](https://tools.ietf.org/html/rfc5968): Guidelines for Extending RTCP
 * [ ] [RFC 6051](https://tools.ietf.org/html/rfc6051): Rapid Synchronisation of RTP Flows
