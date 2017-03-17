@@ -1,6 +1,9 @@
 ## Specifications
 
 * [ ] [RFC 8083](https://tools.ietf.org/html/rfc8083): Multimedia Congestion Control: Circuit Breakers for Unicast RTP Sessions
+* [ ] [draft-ietf-rmcat-cc-requirements](https://tools.ietf.org/html/draft-ietf-rmcat-cc-requirements): Congestion Control Requirements for Interactive Real-Time Media
+* [ ] [draft-ietf-rmcat-eval-criteria](https://tools.ietf.org/html/draft-ietf-rmcat-eval-criteria): Evaluating Congestion Control for Interactive Real-time Media
+* [ ] [draft-ietf-rmcat-eval-test](https://tools.ietf.org/html/draft-ietf-rmcat-eval-test): Test Cases for Evaluating RMCAT Proposals
 * [ ] [draft-ietf-rmcat-rtp-cc-feedback](https://tools.ietf.org/html/draft-ietf-rmcat-rtp-cc-feedback): RTCP Feedback for Congestion Control in Interactive Multimedia Conferences
 * [ ] [draft-dt-rmcat-feedback-message](https://tools.ietf.org/html/draft-dt-rmcat-feedback-message): Schemes for Multimedia Congestion Control in RTC
 * [ ] [draft-holmer-rmcat-transport-wide-cc-extensions](https://tools.ietf.org/html/draft-holmer-rmcat-transport-wide-cc-extensions): RTP Extensions for Transport-wide Congestion Control
