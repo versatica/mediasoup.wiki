@@ -3,10 +3,17 @@
 * [ ] [RFC 8083](https://tools.ietf.org/html/rfc8083): Multimedia Congestion Control: Circuit Breakers for Unicast RTP Sessions
 * [ ] [draft-ietf-rmcat-rtp-cc-feedback](https://tools.ietf.org/html/draft-ietf-rmcat-rtp-cc-feedback): RTCP Feedback for Congestion Control in Interactive Multimedia Conferences
 * [ ] [draft-dt-rmcat-feedback-message](https://tools.ietf.org/html/draft-dt-rmcat-feedback-message): Schemes for Multimedia Congestion Control in RTC
-* [ ] [draft-alvestrand-rmcat-remb](https://tools.ietf.org/html/draft-alvestrand-rmcat-remb): RTCP message for Receiver Estimated Maximum Bitrate
-* [ ] [draft-ietf-rmcat-gcc](https://tools.ietf.org/html/draft-ietf-rmcat-gcc): A Google Congestion Control Algorithm for Real-Time Communication
 * [ ] [draft-holmer-rmcat-transport-wide-cc-extensions](https://tools.ietf.org/html/draft-holmer-rmcat-transport-wide-cc-extensions): RTP Extensions for Transport-wide Congestion Control
+
+### Sender side bitrate estimation algorithms
+
+* [ ] [draft-ietf-rmcat-gcc](https://tools.ietf.org/html/draft-ietf-rmcat-gcc): A Google Congestion Control Algorithm for Real-Time Communication
 * [ ] [draft-ietf-rmcat-nada](https://tools.ietf.org/html/draft-ietf-rmcat-nada): NADA: A Unified Congestion Control Scheme for Real-Time Media
+* [ ] [draft-ietf-rmcat-scream-cc](https://tools.ietf.org/html/draft-ietf-rmcat-scream-cc): Self-Clocked Rate Adaptation for Multimedia
+
+### Receiver side bitrate estimation algorithms
+
+* [ ] [draft-alvestrand-rmcat-remb](https://tools.ietf.org/html/draft-alvestrand-rmcat-remb): RTCP message for Receiver Estimated Maximum Bitrate
 
 
 ## Resources
