@@ -15,6 +15,11 @@
 
 * [ ] [draft-alvestrand-rmcat-remb](https://tools.ietf.org/html/draft-alvestrand-rmcat-remb): RTCP message for Receiver Estimated Maximum Bitrate
 
+### Other bitrate estimation algorithms
+
+* [ ] [draft-ietf-rmcat-coupled-cc](https://tools.ietf.org/html/draft-ietf-rmcat-coupled-cc): Coupled congestion control for RTP media
+* [ ] [draft-ietf-rmcat-sbd](https://tools.ietf.org/html/draft-ietf-rmcat-sbd): Shared Bottleneck Detection for Coupled Congestion Control for RTP Media
+
 
 ## Resources
 
