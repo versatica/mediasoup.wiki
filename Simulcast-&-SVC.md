@@ -2,6 +2,7 @@
 
 * [ ] [RFC 5583](https://tools.ietf.org/html/rfc5583): Signaling Media Decoding Dependency in the SDP
 * [ ] [RFC 6190](https://tools.ietf.org/html/rfc6190): RTP Payload Format for Scalable Video Coding (H264-SVC)
+* [x] [RFC 7741](https://tools.ietf.org/html/rfc7741): RTP Payload Format for VP8 Video
 * [ ] [draft-ietf-payload-vp9](https://tools.ietf.org/html/draft-ietf-payload-vp9): RTP Payload Format for VP9 Video
 * [x] [draft-ietf-mmusic-sdp-simulcast](https://tools.ietf.org/html/draft-ietf-mmusic-sdp-simulcast): Using Simulcast in SDP and RTP Sessions
 * [x] [draft-ietf-mmusic-rid](https://tools.ietf.org/html/draft-ietf-mmusic-rid): RTP Payload Format Restrictions
