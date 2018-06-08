@@ -10,11 +10,3 @@
 * [ ] [draft-aboba-avtcore-sfu-rtp](https://tools.ietf.org/html/draft-aboba-avtcore-sfu-rtp): Codec-Independent Selective Forwarding
 * [ ] [draft-ietf-avtext-framemarking](https://tools.ietf.org/html/draft-ietf-avtext-framemarking): Frame Marking RTP Header Extension
 * [ ] [draft-ietf-avtext-lrr](https://tools.ietf.org/html/draft-ietf-avtext-lrr): The Layer Refresh Request (LRR) RTCP Feedback Message
-
-
-## Resources
-
-* [Simulcast in Jitsi](https://github.com/jitsi/jitsi-videobridge/blob/master/doc/simulcast.md)
-* [webrtcH4cKS: Optimizing video quality using Simulcast (Oscar Divorra)](https://webrtchacks.com/sfu-simulcast/)
-* [Firefox 47a0 (2016-02-01) WebRTC Simulcast SDP sample](https://gist.github.com/voluntas/088bc3cc62094730647b)
-
