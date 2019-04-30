@@ -16,7 +16,7 @@
 
 ### Receiver side bitrate estimation algorithms
 
-* [ ] [draft-alvestrand-rmcat-remb](https://tools.ietf.org/html/draft-alvestrand-rmcat-remb): RTCP message for Receiver Estimated Maximum Bitrate
+* [x] [draft-alvestrand-rmcat-remb](https://tools.ietf.org/html/draft-alvestrand-rmcat-remb): RTCP message for Receiver Estimated Maximum Bitrate
 
 ### Other bitrate estimation algorithms
 
