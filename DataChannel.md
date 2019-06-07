@@ -25,11 +25,7 @@ The DataChannel design and exposed API must follow the principles of the already
 
 * Such a "UDP+SCTP client" could be a Node.js library/module which, for example, uses the Node.js UDP stack stack plus the [node-sctp](https://github.com/latysheff/node-sctp) or [@nodertc/sctp](https://github.com/nodertc/sctp) Node.js libraries.
   - Of course, we (the mediasoup team) will provide with such a client, probably as a separate library.
-
-**NOTE:** Whether SCTP over UDP (instead of SCTP over DTLS over UDP) is feasible or not depends on whether those SCTP libraries support it or not. Question made in both projects:
-
-* https://github.com/latysheff/node-sctp/issues/3
-* https://github.com/nodertc/sctp/issues/1
+  - The [node-sctp](https://github.com/latysheff/node-sctp) can, indeed, send SCTP packets over UDP: [example](https://github.com/latysheff/node-sctp/blob/master/examples/udp.js).
 
 
 ## Implementation at C++ level
