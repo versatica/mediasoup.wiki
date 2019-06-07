@@ -50,7 +50,7 @@ As per now there are three C or C++ SCTP stacks out there we can consider:
 * [sctplab/usrsctp](https://github.com/sctplab/usrsctp), the "SCTP stack". Used by libwebrtc, Janus among many others. Problems:
   - It's multi-thread ([question](https://github.com/sctplab/usrsctp/issues/37)). We need a single-thread stack.
   - There is a [Pull Request](https://github.com/sctplab/usrsctp/pull/38) that makes it single thread, but was not merged.
-  - Then @lgrahl said "No need to wait, you can use [usrsctp-neat](https://github.com/NEAT-project/usrsctp-neat) which will be merged back eventually, but that [did not happen](https://github.com/NEAT-project/usrsctp-neat/issues/10).
+  - Then [@lgrahl](https://github.com/lgrahl) said "No need to wait, you can use [usrsctp-neat](https://github.com/NEAT-project/usrsctp-neat) which will be merged back eventually", but that [did never happen](https://github.com/NEAT-project/usrsctp-neat/issues/10).
   - I also do not like the idea of integrating a library with more than 50 open issues, some of them definitively relevant as a [memory leak](https://github.com/sctplab/usrsctp/issues/255).
 
 * And then there is [rawrtc/rawrtc-data-channel/](https://github.com/rawrtc/rawrtc-data-channel/), which is a layer on top of usrsctp which, somehow, hiddes its multi-thread nature. Problems:
