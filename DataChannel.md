@@ -18,12 +18,12 @@ The DataChannel design and exposed API must follow the principles of the already
 
 * Similary to audio/video `Producers` and `Consumers`, it must be possible for the Node.js app running mediasoup to decide which endpoints consume (by meains of a `DataConsumer`) from a specific `DataProducer`.
 
-* It must be possible for the Node.js app to inject data messages into a mediasoup router so those messages are forwarded to endpoints via WebRTC DataChannel. And vice-versa: the Node.js extracts data messages sent by endpoints. To do it, the Node.js app:
-  - must create a `PlainTransport` in the mediasoup router,
+* It must be possible for the Node.js app to inject data messages into a mediasoup router so those messages are forwarded to endpoints via WebRTC DataChannel. And vice-versa: the Node.js app extracts data messages sent by endpoints. To do it, the Node.js app:
+  - must create a `PlainRtpTransport` in the mediasoup router,
   - must call `produce()` on it with appropriate arguments to create a `DataProducer` instance,
   - must create a UDP+SCTP client that sends (and receives) SCTP packets (with the announced `id`) to the IP:port of the previously created mediasoup `PlainTransport`.
 
-* Such a "UDP+SCTP client" could be a Node.js library/module (which for example uses the Node.js UDP stack stack plus the [node-sctp](https://github.com/latysheff/node-sctp) or [@nodertc/sctp](https://github.com/nodertc/sctp) Node.js libraries.
+* Such a "UDP+SCTP client" could be a Node.js library/module which, for example, uses the Node.js UDP stack stack plus the [node-sctp](https://github.com/latysheff/node-sctp) or [@nodertc/sctp](https://github.com/nodertc/sctp) Node.js libraries.
   - Of course, we (the mediasoup team) will provide with such a client, probably as a separate library.
 
 **NOTE:** Whether SCTP over UDP (instead of SCTP over DTLS over UDP) is feasible or not depends on whether those SCTP libraries support it or not. Question made in both projects:
@@ -32,7 +32,7 @@ The DataChannel design and exposed API must follow the principles of the already
 * https://github.com/nodertc/sctp/issues/1
 
 
-## Implementation
+## Implementation at C++ level
 
 The `WebRtcTransport` of mediasoup already has an (unused yet) API to send and receive DTLS application data:
 
