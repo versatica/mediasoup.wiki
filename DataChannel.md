@@ -55,3 +55,13 @@ As per now there are three C or C++ SCTP stacks out there we can consider:
   - It also depends on re and rew C libraries (due the usage of some helpers and utils included in them). Not a super big problem, but I don't like the idea of having mediasoup depend on a C library that implements SIP, WebSocket, DNS, HTTP, etc.
   - It depends on `meson` and `ninja` for the building stage. This is a no-go for mediasoup. Users of mediasoup are supposed to just run `npm install mediasoup` and they are done. The `"postinstall": "make -C worker"` in `package.json` builds the mediasoup C++ code and its C/C++ deps (included in the source) by using `gyp` (which is also included in the package). All C/C++ dependencies of mediasoup include GYP files.
   - In other words, we should create GYP files for rawrtc-data-channel, usrsctp, re and rew libraries...
+
+
+## Specifications
+
+* [ ] [peer-to-peer-data-api](https://www.w3.org/TR/webrtc/#peer-to-peer-data-api): Peer-to-Peer Data API
+* [ ] [draft-ietf-rtcweb-transports](https://tools.ietf.org/html/draft-ietf-rtcweb-transports-17): Transports for WebRTC
+* [ ] [draft-ietf-rtcweb-data-channel](https://tools.ietf.org/html/draft-ietf-rtcweb-data-channel-12): WebRTC Data Channels
+* [ ] [RFC 4960](https://tools.ietf.org/html/rfc4960): Stream Control Transmission Protocol
+* [ ] [RFC 6525](https://tools.ietf.org/html/rfc6525): Stream Control Transmission Protocol (SCTP) Stream Reconfiguration
+* [ ] [RFC 8261](https://tools.ietf.org/html/rfc8261): Datagram Transport Layer Security (DTLS) Encapsulation of SCTP Packets
