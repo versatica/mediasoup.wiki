@@ -3,7 +3,7 @@ Here the roadmap for adding DataChannel support to mediasoup. It includes a prel
 
 ## Architecture
 
-The DataChannel design and exposed API must follow the principles of the already exiting audio/video `Producer` and `Consumer` design in mediasoup v3. So, the DataChannel design must conform to the following requirements:
+The DataChannel design and exposed API must follow the principles of the already exiting audio/video `Producer` and `Consumer` [design in mediasoup v3](https://mediasoup.org/documentation/v3/mediasoup/design/#architecture). So, the DataChannel design must conform to the following requirements:
 
 * The DataChannel message unit is a SCTP packet (in the same way, the message unit in audio/video is a RTP packet).
 
