@@ -41,7 +41,7 @@ So we need to plug a C++ SCTP stack to handle SCTP packets. It would be done wit
 
 As per now there are three C or C++ SCTP stacks out there we can consider:
 
-* [medooze/libdatachannels](https://github.com/medooze/libdatachannels), whose API is exactly what we need (single thread, and provides an API to send and receive packets by letting the external application maange the socket, the DTLS, etc). Unfortunately it's nor finished neither active.
+* [medooze/libdatachannels](https://github.com/medooze/libdatachannels), whose API is exactly what we need (single thread, and provides an API to send and receive packets by letting the external application manage the socket, timers, the DTLS, etc). Unfortunately it's nor finished neither active.
 
 * [sctplab/usrsctp](https://github.com/sctplab/usrsctp), the "SCTP stack". Used by libwebrtc, Janus among many others. Problems:
   - It's multi-thread ([question](https://github.com/sctplab/usrsctp/issues/37)). We need a single-thread stack.
