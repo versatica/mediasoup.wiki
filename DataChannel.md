@@ -50,8 +50,8 @@ As per now there are three C or C++ SCTP stacks out there we can consider:
   - I also do not like the idea of integrating a library with more than 50 open issues, some of them definitively relevant as a [memory leak](https://github.com/sctplab/usrsctp/issues/255).
   - It does not provide a GYP file, so we should do it (plus PR of course).
 
-* And then there is [rawrtc/rawrtc-data-channel/](https://github.com/rawrtc/rawrtc-data-channel/), which is a layer on top of usrsctp which, somehow, hiddes its multi-thread nature. Problems:
+* And then there is [rawrtc/rawrtc-data-channel](https://github.com/rawrtc/rawrtc-data-channel/), which is a layer on top of usrsctp which, somehow, hiddes its multi-thread nature. Problems:
   - It depends on usrsctp, so same concerns as above apply (however my concerns could be wrong).
   - It also depends on re and rew C libraries (due the usage of some helpers and utils included in them). Not a super big problem, but I don't like the idea of having mediasoup depend on a C library that implements SIP, WebSocket, DNS, HTTP, etc.
-  - It depends on `meson` and `ninja` for the building stage. This is a no-go for mediasoup. Users of mediasoup are supposed to just run `npm install mediasoup` and they are done. Current C/C++ dependencies of mediasoup include GYP files, and mediasoup includes `gyp` as a dependency, so the user does not need to install anything (other than make and gcc).
+  - It depends on `meson` and `ninja` for the building stage. This is a no-go for mediasoup. Users of mediasoup are supposed to just run `npm install mediasoup` and they are done. The `"postinstall": "make -C worker"` in `package.json` builds the mediasoup C++ code and its C/C++ deps (included in the source) by using `gyp` (which is also included in the package). All C/C++ dependencies of mediasoup include GYP files.
   - In other words, we should create GYP files for rawrtc-data-channel, usrsctp, re and rew libraries...
