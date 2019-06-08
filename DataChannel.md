@@ -8,13 +8,32 @@ The DataChannel design and exposed API must follow the principles of the already
 * The DataChannel message unit is a SCTP packet (in the same way, the message unit in audio/video is a RTP packet).
 
 * There must two new classes: `DataProducer` and `DataConsumer` (in both mediasoup server and mediasoup-client).
-  - A `DataProducer` represents a data channel source being injected into a mediasoup router. It's created on top of a transport that defines how the SCTP packets are carried.
+  - A `DataProducer` represents a data channel source (so a SCTP stream with a specific `id`) being injected into a mediasoup router. It's created on top of a transport that defines how the SCTP packets are carried.
   - `DataProducers` are created using the already existing [transport.produce()](https://mediasoup.org/documentation/v3/mediasoup/api/#transport-produce) JavaScript API with new arguments.
-  - A `DataConsumer` represents a data channel source being forwarded from a mediasoup router to an endpoint. It's created on top of a transport that defines how the SCTP packets are carried.
+  - A `DataConsumer` represents a data channel source (so a SCTP stream with a specific `id`) being forwarded from a mediasoup router to an endpoint. It's created on top of a transport that defines how the SCTP packets are carried.
   - `DataConsumers` are created using the already existing [transport.consume()](https://mediasoup.org/documentation/v3/mediasoup/api/#transport-consume) JavaScript API with new arguments.
 
-* STCP messages can be injected into a mediasoup router on top of a [WebRtcTransport](https://mediasoup.org/documentation/v3/mediasoup/api/#WebRtcTransport) (so STCP over DTLS over UDP/TCP) and also on top of a [PlainRtpTransport](https://mediasoup.org/documentation/v3/mediasoup/api/#PlainRtpTransport) (so SCTP over UDP).
+* STCP packets can be injected into a mediasoup router on top of a [WebRtcTransport](https://mediasoup.org/documentation/v3/mediasoup/api/#WebRtcTransport) (so STCP over DTLS over UDP/TCP) and also on top of a [PlainRtpTransport](https://mediasoup.org/documentation/v3/mediasoup/api/#PlainRtpTransport) (so SCTP over UDP).
   - NOTE: We may want to rename `PlainRtpTransport` to `PlainTransport`.
+
+* The `WebRtcTransport` and `PlainRtpTransport` will hold a new `SctpAssociation` class instance to manage the SCTP connection itself, STCP retransmission, etc.
+
+* When a SCTP endpoint sends a SCTP packet on a `DataProducer`:
+  - The SCTP packet reaches the mediasoup `WebRtcTransport` or `PlainRtpTransport` which delivers the SCTP packet to its `SctpAssociation` class instance.
+  - The `SctpAssociation` will determine whether this is a SCTP control message (new stream created, alert, close, data, etc). Let's assume it's a data packet.
+  - The `SctpAssociation` will notify the transport about "new SCTP data packet".
+  - The transport reads the SCTP `id` of the packet and looks for the corresponding `DataProducer` using its `SctpListener` (similar to the `RtpListener`) and passes the packet to it.
+  - The `DataProducer` may need to do something with the SCTP packet (may be not) and then notifies its transport back with the same SCTP packet.
+  - The transport notifies it to the router (`Router` C++ class).
+  - The router iterates the `DataConsumers` associated to the sender `DataProducer` and calls `dataConsumer->SendSctpDataPacket(packet)` on all them.
+  - Each `DataConsumer` gets the packet, mangles its SCTP `id` field (and may be other fields in the packet) and notifies its transport to deliver the packet.
+  - The transport of the `DataConsumer` receives the SCTP packet and passes it to its `SctpAssociation` instance (that will manage retransmissions, etc).
+  - The `SctpAssociation` will then notify back the SCTP data packet to the transport, which will finally deliver the packet to the remote endpoint:
+    + If it's a `WebRtcTransport`, it will send the SCTP packet as DTLS data using the already existing `DtlsTransport::SendApplicationData()` method.
+    + If it's a `PlainRtpTransport` it will send the SCTP packet using raw UDP.
+  - The `DataConsumer` then restores the SCTP packet fields.
+
+* The `WebRtcTransport` and `PlainRtpTransport` may need a new `SctpAssociation` class instance to manage the SCTP connection itself (
 
 * Similar to audio/video `Producers` and `Consumers`, it must be possible for the Node.js app running mediasoup to decide which endpoints consume (by means of a `DataConsumer`) from a specific `DataProducer`. Once a `DataConsumer` is created, the `Router` (at C++ level) will route to it data messages from the associated `DataProducer`.
 
@@ -55,6 +74,8 @@ As per now there are three C or C++ SCTP stacks out there we can consider:
   - It also depends on re and rew C libraries (due the usage of some helpers and utils included in them). Not a super big problem, but I don't like the idea of having mediasoup depend on a C library that implements SIP, WebSocket, DNS, HTTP, etc.
   - It depends on `meson` and `ninja` for the building stage. This is a no-go for mediasoup. Users of mediasoup are supposed to just run `npm install mediasoup` and they are done. The `"postinstall": "make -C worker"` in `package.json` builds the mediasoup C++ code and its C/C++ deps (included in the source) by using `gyp` (which is also included in the package). All C/C++ dependencies of mediasoup include GYP files.
   - In other words, we should create GYP files for rawrtc-data-channel, usrsctp, re and rew libraries...
+
+* Another option is coding our own stack. Not desirable, but we have a clear design and whichever C/C++ SCTP stack we choose (or build) must conform to it.
 
 
 ## Specifications
