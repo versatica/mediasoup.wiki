@@ -20,7 +20,7 @@ The DataChannel design and exposed API must follow the principles of the already
 
 * When a SCTP endpoint sends a SCTP packet on a `DataProducer`:
   - The SCTP packet reaches the mediasoup `WebRtcTransport` or `PlainRtpTransport` which delivers the SCTP packet to its `SctpAssociation` class instance.
-  - The `SctpAssociation` will determine whether this is a SCTP control message (new stream created, alert, close, data, etc). Let's assume it's a data packet.
+  - The `SctpAssociation` will determine whether this is a SCTP control packet (init, reset, new stream created, alert, etc) or a SCTP data packet. Let's assume it's a data packet.
   - The `SctpAssociation` will notify the transport about "new SCTP data packet".
   - The transport reads the SCTP `id` of the packet and looks for the corresponding `DataProducer` using its `SctpListener` (similar to the `RtpListener`) and passes the packet to it.
   - The `DataProducer` may need to do something with the SCTP packet (may be not) and then notifies its transport back with the same SCTP packet.
