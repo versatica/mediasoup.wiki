@@ -81,8 +81,8 @@ As per now there are three C or C++ SCTP stacks out there we can consider:
 ## Specifications
 
 * [ ] [peer-to-peer-data-api](https://www.w3.org/TR/webrtc/#peer-to-peer-data-api): Peer-to-Peer Data API
-* [ ] [draft-ietf-rtcweb-transports](https://tools.ietf.org/html/draft-ietf-rtcweb-transports-17): Transports for WebRTC
-* [ ] [draft-ietf-rtcweb-data-channel](https://tools.ietf.org/html/draft-ietf-rtcweb-data-channel-12): WebRTC Data Channels
+* [ ] [draft-ietf-rtcweb-transports](https://tools.ietf.org/html/draft-ietf-rtcweb-transports): Transports for WebRTC
+* [ ] [draft-ietf-rtcweb-data-channel](https://tools.ietf.org/html/draft-ietf-rtcweb-data-channel): WebRTC Data Channels
 * [ ] [RFC 4960](https://tools.ietf.org/html/rfc4960): Stream Control Transmission Protocol
 * [ ] [RFC 6525](https://tools.ietf.org/html/rfc6525): Stream Control Transmission Protocol (SCTP) Stream Reconfiguration
 * [ ] [RFC 8261](https://tools.ietf.org/html/rfc8261): Datagram Transport Layer Security (DTLS) Encapsulation of SCTP Packets
