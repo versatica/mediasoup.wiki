@@ -16,15 +16,15 @@ The DataChannel design and exposed API must follow the principles of the already
 * STCP messages can be injected into a mediasoup router on top of a [WebRtcTransport](https://mediasoup.org/documentation/v3/mediasoup/api/#WebRtcTransport) (so STCP over DTLS over UDP/TCP) and also on top of a [PlainRtpTransport](https://mediasoup.org/documentation/v3/mediasoup/api/#PlainRtpTransport) (so SCTP over UDP).
   - NOTE: We may want to rename `PlainRtpTransport` to `PlainTransport`.
 
-* Similary to audio/video `Producers` and `Consumers`, it must be possible for the Node.js app running mediasoup to decide which endpoints consume (by meains of a `DataConsumer`) from a specific `DataProducer`.
+* Similar to audio/video `Producers` and `Consumers`, it must be possible for the Node.js app running mediasoup to decide which endpoints consume (by means of a `DataConsumer`) from a specific `DataProducer`. Once a `DataConsumer` is created, the `Router` (at C++ level) will route to it data messages from the associated `DataProducer`.
 
-* It must be possible for the Node.js app to inject data messages into a mediasoup router so those messages are forwarded to endpoints via WebRTC DataChannel. And vice-versa: the Node.js app extracts data messages sent by endpoints. To do it, the Node.js app:
+* It must be possible for the Node.js app (the application that integrates mediasoup lib and uses its JS API) to inject data messages into a mediasoup router so those messages are routed to endpoints via WebRTC DataChannel. And vice-versa: the Node.js app must be able to receive data messages sent by endpoints to the mediasoup router. To do it, the Node.js app:
   - must create a `PlainRtpTransport` in the mediasoup router,
   - must call `produce()` on it with appropriate arguments to create a `DataProducer` instance,
-  - must create a UDP+SCTP client that sends (and receives) SCTP packets (with the announced `id`) to the IP:port of the previously created mediasoup `PlainTransport`.
+  - must create a UDP+SCTP client that sends (and/or receives) SCTP packets (with the announced `id`) to the IP:port of the previously created mediasoup `PlainRtpTransport`.
 
-* Such a "UDP+SCTP client" could be a Node.js library/module which, for example, uses the Node.js UDP stack stack plus the [node-sctp](https://github.com/latysheff/node-sctp) or [@nodertc/sctp](https://github.com/nodertc/sctp) Node.js libraries.
-  - Of course, we (the mediasoup team) will provide with such a client, probably as a separate library.
+* Such a "UDP+SCTP client" could be a Node.js library/module which, for example, uses the Node.js UDP stack plus the [node-sctp](https://github.com/latysheff/node-sctp) or [@nodertc/sctp](https://github.com/nodertc/sctp) Node.js libraries.
+  - Of course, we (the mediasoup team) will provide developers with such a client, probably as a separate library.
   - The [node-sctp](https://github.com/latysheff/node-sctp) can, indeed, send SCTP packets over UDP: [example](https://github.com/latysheff/node-sctp/blob/master/examples/udp.js).
 
 
@@ -35,7 +35,7 @@ The `WebRtcTransport` of mediasoup already has an (unused yet) API to send and r
 * [DtlsTransport::SendApplicationData()](https://github.com/versatica/mediasoup/blob/v3/worker/src/RTC/DtlsTransport.cpp#L814)
 * [WebRtcTransport::OnDtlsApplicationData()](https://github.com/versatica/mediasoup/blob/v3/worker/src/RTC/WebRtcTransport.cpp#L1600)
 
-(we would add the same `OnDtlsApplicationData` callback into the `PlainRtpTransport` for SCTP over UDP)
+(we would add the same `OnDtlsApplicationData` callback into the `PlainRtpTransport` for SCTP over UDP).
 
 So we need to plug a C++ SCTP stack to handle SCTP packets. It would be done within a new C++ class named `SctpHandler` or whatever.
 
