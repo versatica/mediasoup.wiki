@@ -91,21 +91,21 @@ As per now there are the following C or C++ SCTP stacks out there we can conside
 
 ## Specifications
 
-* [ ] [peer-to-peer-data-api](https://www.w3.org/TR/webrtc/#peer-to-peer-data-api): Peer-to-Peer Data API
-* [ ] [draft-ietf-rtcweb-transports](https://tools.ietf.org/html/draft-ietf-rtcweb-transports): Transports for WebRTC
-* [ ] [draft-ietf-rtcweb-data-channel](https://tools.ietf.org/html/draft-ietf-rtcweb-data-channel): WebRTC Data Channels
-* [ ] [draft-ietf-rtcweb-data-protocol](https://tools.ietf.org/html/draft-ietf-rtcweb-data-protocol): WebRTC Data Channel Establishment Protocol
+* [peer-to-peer-data-api](https://www.w3.org/TR/webrtc/#peer-to-peer-data-api): Peer-to-Peer Data API
+* [draft-ietf-rtcweb-transports](https://tools.ietf.org/html/draft-ietf-rtcweb-transports): Transports for WebRTC
+* [draft-ietf-rtcweb-data-channel](https://tools.ietf.org/html/draft-ietf-rtcweb-data-channel): WebRTC Data Channels
+* [draft-ietf-rtcweb-data-protocol](https://tools.ietf.org/html/draft-ietf-rtcweb-data-protocol): WebRTC Data Channel Establishment Protocol
   - This is for in-band DataChannel (pair of send & recv SCTP streams with same `stream_id` over the same STCP association). We (mediasoup) may prefer to use out-of-band negotiation (so DataChannel `stream_id` and other parameters are exchanged between client and server via signaling).
-* [ ] [draft-ietf-mmusic-sctp-sdp](https://tools.ietf.org/html/draft-ietf-mmusic-sctp-sdp): SDP Offer/Answer Procedures For SCTP over DTLS
+* [draft-ietf-mmusic-sctp-sdp](https://tools.ietf.org/html/draft-ietf-mmusic-sctp-sdp): SDP Offer/Answer Procedures For SCTP over DTLS
   - **Q:** It's not clear to me which endpoint (DTLS client? DLTS server?) sends the SCTP INIT message. Section 9.3 says "When an SCTP association is established, both SCTP endpoints MUST initiate the SCTP association (i.e. both SCTP endpoints take the 'active' role)". I don't understand it at all. Isn't the SCTP association established with the INIT chunk?
   - **R:** The SCTP association is just determined by the SCTP ports negotiated in the SDP O/A (plus 'max-message-size', etc), so it "just" exists. Both endpoints must "initiate" it (via SCTP INIT) to setup the initial TSN and so on.
-* [ ] [RFC 4960](https://tools.ietf.org/html/rfc4960): Stream Control Transmission Protocol
-* [ ] [RFC 3758](https://tools.ietf.org/html/rfc3758): SCTP Partial Reliability Extension
-* [ ] [RFC 5061](https://tools.ietf.org/html/rfc5061): SCTP Dynamic Address Reconfiguration
+* [RFC 4960](https://tools.ietf.org/html/rfc4960): Stream Control Transmission Protocol
+* [RFC 3758](https://tools.ietf.org/html/rfc3758): SCTP Partial Reliability Extension
+* [RFC 5061](https://tools.ietf.org/html/rfc5061): SCTP Dynamic Address Reconfiguration
   - Needed by RFC 6525.
-* [ ] [RFC 6458](https://tools.ietf.org/html/rfc6458): Sockets API Extensions for SCTP
-* [ ] [RFC 6525](https://tools.ietf.org/html/rfc6525): SCTP Stream Reconfiguration
-* [ ] [RFC 7496](https://tools.ietf.org/html/rfc7496): Additional Policies for the Partially Reliable SCTP Extension
+* [RFC 6458](https://tools.ietf.org/html/rfc6458): Sockets API Extensions for SCTP
+* [RFC 6525](https://tools.ietf.org/html/rfc6525): SCTP Stream Reconfiguration
+* [RFC 7496](https://tools.ietf.org/html/rfc7496): Additional Policies for the Partially Reliable SCTP Extension
   - Provides limited retransmission policy (limiting the number of retransmissions).
-* [ ] [RFC 8260](https://tools.ietf.org/html/rfc8260): Stream Schedulers and User Message Interleaving for SCTP
-* [ ] [RFC 8261](https://tools.ietf.org/html/rfc8261): DTLS Encapsulation of SCTP Packets
+* [RFC 8260](https://tools.ietf.org/html/rfc8260): Stream Schedulers and User Message Interleaving for SCTP
+* [RFC 8261](https://tools.ietf.org/html/rfc8261): DTLS Encapsulation of SCTP Packets
