@@ -103,6 +103,7 @@ As per now there are the following C or C++ SCTP stacks out there we can conside
 * [ ] [RFC 3758](https://tools.ietf.org/html/rfc3758): SCTP Partial Reliability Extension
 * [ ] [RFC 5061](https://tools.ietf.org/html/rfc5061): SCTP Dynamic Address Reconfiguration
   - Needed by RFC 6525.
+* [ ] [RFC 6458](https://tools.ietf.org/html/rfc6458): Sockets API Extensions for SCTP
 * [ ] [RFC 6525](https://tools.ietf.org/html/rfc6525): SCTP Stream Reconfiguration
 * [ ] [RFC 7496](https://tools.ietf.org/html/rfc7496): Additional Policies for the Partially Reliable SCTP Extension
   - Provides limited retransmission policy (limiting the number of retransmissions).
