@@ -49,9 +49,16 @@ The DataChannel design and exposed API must follow the principles of the already
   - The [node-sctp](https://github.com/latysheff/node-sctp) can, indeed, send SCTP packets over UDP: [example](https://github.com/latysheff/node-sctp/blob/master/examples/udp.js).
 
 
+## Issues
+
+* An issue in the design above is that a `DataProducer` with vey good uplink connection may send chunks super fast, while a `DataConsumer` may not send those chunks so fast, and that could break the Internet connection.
+  - So mediasoup may need to "slow down" the data sending to the consuming endpoint, and that means buffering, congestion control, etc.
+  - If we used `usrsctp` instead (SCTP message based), the lib itself would slow down the data transmission of the given message.
+
+
 ## Implementation at C++ level
 
-The `WebRtcTransport` of mediasoup already has an (unused yet) API to send and receive DTLS application data:
+The `WebRtcTransport` of mediasoup already has an (unused yet) API to send and receive DTLS application data (so SCTP packets):
 
 * [DtlsTransport::SendApplicationData()](https://github.com/versatica/mediasoup/blob/v3/worker/src/RTC/DtlsTransport.cpp#L814)
 * [WebRtcTransport::OnDtlsApplicationData()](https://github.com/versatica/mediasoup/blob/v3/worker/src/RTC/WebRtcTransport.cpp#L1600)
@@ -60,7 +67,9 @@ The `WebRtcTransport` of mediasoup already has an (unused yet) API to send and r
 
 So we need to plug a C++ SCTP stack to handle SCTP packets. It would be done within a new C++ class named `SctpHandler` or whatever.
 
-As per now there are three C or C++ SCTP stacks out there we can consider:
+As per now there are the following C or C++ SCTP stacks out there we can consider:
+
+* Create our own stack, which is the only one that can implement the design above (based on STCP I-DATA chunk routing instead of SCTP message routing).
 
 * [medooze/libdatachannels](https://github.com/medooze/libdatachannels), whose API is exactly what we need (single thread, and provides an API to send and receive packets by letting the external application manage the socket, timers, the DTLS, etc). Unfortunately it's nor finished neither active.
 
