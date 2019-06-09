@@ -20,24 +20,24 @@ The DataChannel design and exposed API must follow the principles of the already
 
 * When a SCTP endpoint sends a SCTP packet on a `DataProducer`:
   - The SCTP packet reaches the mediasoup `WebRtcTransport` or `PlainRtpTransport` which delivers the SCTP packet to its `SctpAssociation` class instance.
-  - The `SctpAssociation` will determine whether this is a SCTP control packet (init, reset, new stream created, alert, etc) or a SCTP data packet. Let's assume it's a data packet.
-  - The `SctpAssociation` will notify the transport about "new SCTP data packet".
+  - The `SctpAssociation` will determine whether this is a SCTP control packet (init, reset, new stream created, alert, etc) or a SCTP user message packet. Let's assume it's a user message packet.
+  - The `SctpAssociation` will notify the transport about "new SCTP user message packet".
   - The transport reads the SCTP `id` of the packet and looks for the corresponding `DataProducer` using its `SctpListener` (similar to the `RtpListener`) and passes the packet to it.
   - The `DataProducer` may need to do something with the SCTP packet (may be not) and then notifies its transport back with the same SCTP packet.
   - The transport notifies it to the router (`Router` C++ class).
   - The router iterates the `DataConsumers` associated to the sender `DataProducer` and calls `dataConsumer->SendSctpDataPacket(packet)` on all them.
   - Each `DataConsumer` gets the packet, mangles its SCTP `id` field (and may be other fields in the packet) and notifies its transport to deliver the packet.
   - The transport of the `DataConsumer` receives the SCTP packet and passes it to its `SctpAssociation` instance (that will manage retransmissions, etc).
-  - The `SctpAssociation` will then notify back the SCTP data packet to the transport, which will finally deliver the packet to the remote endpoint:
+  - The `SctpAssociation` will then notify back the SCTP user message packet to the transport, which will finally deliver the packet to the remote endpoint:
     + If it's a `WebRtcTransport`, it will send the SCTP packet as DTLS data using the already existing `DtlsTransport::SendApplicationData()` method.
     + If it's a `PlainRtpTransport` it will send the SCTP packet using raw UDP.
   - The `DataConsumer` then restores the SCTP packet fields.
 
 * The `WebRtcTransport` and `PlainRtpTransport` may need a new `SctpAssociation` class instance to manage the SCTP connection itself (
 
-* Similar to audio/video `Producers` and `Consumers`, it must be possible for the Node.js app running mediasoup to decide which endpoints consume (by means of a `DataConsumer`) from a specific `DataProducer`. Once a `DataConsumer` is created, the `Router` (at C++ level) will route to it data messages from the associated `DataProducer`.
+* Similar to audio/video `Producers` and `Consumers`, it must be possible for the Node.js app running mediasoup to decide which endpoints consume (by means of a `DataConsumer`) from a specific `DataProducer`. Once a `DataConsumer` is created, the `Router` (at C++ level) will route to it SCTP user messages from the associated `DataProducer`.
 
-* It must be possible for the Node.js app (the application that integrates mediasoup lib and uses its JS API) to inject data messages into a mediasoup router so those messages are routed to endpoints via WebRTC DataChannel. And vice-versa: the Node.js app must be able to receive data messages sent by endpoints to the mediasoup router. To do it, the Node.js app:
+* It must be possible for the Node.js app (the application that integrates mediasoup lib and uses its JS API) to inject SCTP user messages into a mediasoup router so those messages are routed to endpoints via WebRTC DataChannel. And vice-versa: the Node.js app must be able to receive SCTP user messages sent by endpoints to the mediasoup router. To do it, the Node.js app:
   - must create a `PlainRtpTransport` in the mediasoup router,
   - must call `produce()` on it with appropriate arguments to create a `DataProducer` instance,
   - must create a UDP+SCTP client that sends (and/or receives) SCTP packets (with the announced `id`) to the IP:port of the previously created mediasoup `PlainRtpTransport`.
