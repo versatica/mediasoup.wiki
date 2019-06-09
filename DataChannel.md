@@ -85,6 +85,7 @@ As per now there are three C or C++ SCTP stacks out there we can consider:
 * [ ] [draft-ietf-rtcweb-data-channel](https://tools.ietf.org/html/draft-ietf-rtcweb-data-channel): WebRTC Data Channels
 * [ ] [draft-ietf-rtcweb-data-protocol](https://tools.ietf.org/html/draft-ietf-rtcweb-data-protocol): WebRTC Data Channel Establishment Protocol
   - This is for in-band DataChannel (pair of send & recv SCTP streams with same `id` over the same STCP association). We (mediasoup) may prefer to use out-of-band negotiation (so DataChannel `id` and other parameters are exchanged between client and server via signaling).
+* [ ] [draft-ietf-mmusic-sctp-sdp](https://tools.ietf.org/html/draft-ietf-mmusic-sctp-sdp): SDP Offer/Answer Procedures For SCTP over DTLS
 * [ ] [RFC 4960](https://tools.ietf.org/html/rfc4960): Stream Control Transmission Protocol
 * [ ] [RFC 3758](https://tools.ietf.org/html/rfc3758): SCTP Partial Reliability Extension
 * [ ] [RFC 5061](https://tools.ietf.org/html/rfc5061): SCTP Dynamic Address Reconfiguration
