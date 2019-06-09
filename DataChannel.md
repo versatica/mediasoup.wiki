@@ -12,6 +12,7 @@ The DataChannel design and exposed API must follow the principles of the already
   - `DataProducers` are created using the already existing [transport.produce()](https://mediasoup.org/documentation/v3/mediasoup/api/#transport-produce) JavaScript API with new arguments.
   - A `DataConsumer` represents a data channel source (so a SCTP stream with a specific `id`) being forwarded from a mediasoup router to an endpoint. It's created on top of a transport that defines how the SCTP packets are carried.
   - `DataConsumers` are created using the already existing [transport.consume()](https://mediasoup.org/documentation/v3/mediasoup/api/#transport-consume) JavaScript API with new arguments.
+  - `DataConsumers` inherit the same SCTP settings as the `DataProducer` they consume from (ordered/unordered, reliable/unreliable, etc).
 
 * STCP packets can be injected into a mediasoup router on top of a [WebRtcTransport](https://mediasoup.org/documentation/v3/mediasoup/api/#WebRtcTransport) (so STCP over DTLS over UDP/TCP) and also on top of a [PlainRtpTransport](https://mediasoup.org/documentation/v3/mediasoup/api/#PlainRtpTransport) (so SCTP over UDP).
   - NOTE: We may want to rename `PlainRtpTransport` to `PlainTransport`.
