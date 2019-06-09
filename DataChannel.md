@@ -5,12 +5,12 @@ Here the roadmap for adding DataChannel support to mediasoup. It includes a prel
 
 The DataChannel design and exposed API must follow the principles of the already exiting audio/video `Producer` and `Consumer` [design in mediasoup v3](https://mediasoup.org/documentation/v3/mediasoup/design/#architecture). So, the DataChannel design must conform to the following requirements:
 
-* The DataChannel message unit is a SCTP packet (in the same way, the message unit in audio/video is a RTP packet).
+* The DataChannel message unit is a SCTP I-DATA chunk (in the same way, the message unit in audio/video is a RTP packet).
 
 * There must two new classes: `DataProducer` and `DataConsumer` (in both mediasoup server and mediasoup-client).
-  - A `DataProducer` represents a data channel source (so a SCTP stream with a specific `id`) being injected into a mediasoup router. It's created on top of a transport that defines how the SCTP packets are carried.
+  - A `DataProducer` represents a data channel source (so a SCTP stream with a specific `stream_id`) being injected into a mediasoup router. It's created on top of a transport that defines how the SCTP packets are carried.
   - `DataProducers` are created using the already existing [transport.produce()](https://mediasoup.org/documentation/v3/mediasoup/api/#transport-produce) JavaScript API with new arguments.
-  - A `DataConsumer` represents a data channel source (so a SCTP stream with a specific `id`) being forwarded from a mediasoup router to an endpoint. It's created on top of a transport that defines how the SCTP packets are carried.
+  - A `DataConsumer` represents a data channel source (so a SCTP stream with a specific `stream_id`) being forwarded from a mediasoup router to an endpoint. It's created on top of a transport that defines how the SCTP packets are carried.
   - `DataConsumers` are created using the already existing [transport.consume()](https://mediasoup.org/documentation/v3/mediasoup/api/#transport-consume) JavaScript API with new arguments.
   - `DataConsumers` inherit the same SCTP settings as the `DataProducer` they consume from (ordered/unordered, reliable/unreliable, etc).
 
@@ -21,27 +21,28 @@ The DataChannel design and exposed API must follow the principles of the already
 
 * When a SCTP endpoint sends a SCTP packet on a `DataProducer`:
   - The SCTP packet reaches the mediasoup `WebRtcTransport` or `PlainRtpTransport` which delivers the SCTP packet to its `SctpAssociation` class instance.
-  - The `SctpAssociation` will determine whether this is a SCTP control packet (init, reset, new stream created, alert, etc) or a SCTP user message packet. Let's assume it's a user message packet.
-  - The `SctpAssociation` will notify the transport about "new SCTP user message packet".
-  - The transport reads the SCTP `id` of the packet and looks for the corresponding `DataProducer` using its `SctpListener` (similar to the `RtpListener`) and passes the packet to it.
-  - The `DataProducer` may need to do something with the SCTP packet (may be not) and then notifies its transport back with the same SCTP packet.
+  - The `SctpAssociation` will split the packet into chunks and determine whether each chunk is a SCTP control packet (init, reset, new stream created, alert, etc) or a SCTP I-DATA chunk. Let's assume it's a I-DATA chunk.
+  - The `SctpAssociation` will notify the transport about "new SCTP I-DATA chunk".
+  - The transport reads the SCTP `stream_id` of the chunk and looks for the corresponding `DataProducer` using its `SctpListener` (similar to the `RtpListener`) and passes the chunk to it.
+  - The `DataProducer` may need to do something with the SCTP chunk (TSN, etc) and then notifies its transport back with the same SCTP I-DATA chunk.
   - The transport notifies it to the router (`Router` C++ class).
-  - The router iterates the `DataConsumers` associated to the sender `DataProducer` and calls `dataConsumer->SendSctpDataPacket(packet)` on all them.
-  - Each `DataConsumer` gets the packet, mangles its SCTP `id` field (and may be other fields in the packet) and notifies its transport to deliver the packet.
-  - The transport of the `DataConsumer` receives the SCTP packet and passes it to its `SctpAssociation` instance (that will manage retransmissions, etc).
-  - The `SctpAssociation` will then notify back the SCTP user message packet to the transport, which will finally deliver the packet to the remote endpoint:
+  - The router iterates the `DataConsumers` associated to the sender `DataProducer` and calls `dataConsumer->SendSctpIDataChunk(chunk)` on all them.
+  - Each `DataConsumer` gets the chunk, mangles its SCTP `streamId` field and other fields in the chunk and notifies its transport to deliver the chunk.
+  - The transport of the `DataConsumer` receives the chunk and passes it to its `SctpAssociation` instance (that will manage retransmissions, etc).
+  - The `SctpAssociation` will then create a SCTP packet, put the chunk into it and notify back the SCTP chunk to the transport, which will finally deliver the packet to the remote endpoint:
     + If it's a `WebRtcTransport`, it will send the SCTP packet as DTLS data using the already existing `DtlsTransport::SendApplicationData()` method.
     + If it's a `PlainRtpTransport` it will send the SCTP packet using raw UDP.
   - The `DataConsumer` then restores the SCTP packet fields.
 
-* The `WebRtcTransport` and `PlainRtpTransport` may need a new `SctpAssociation` class instance to manage the SCTP connection itself (
+* The `WebRtcTransport` and `PlainRtpTransport` may need a new `SctpAssociation` class instance to manage the SCTP connection itself.
 
-* Similar to audio/video `Producers` and `Consumers`, it must be possible for the Node.js app running mediasoup to decide which endpoints consume (by means of a `DataConsumer`) from a specific `DataProducer`. Once a `DataConsumer` is created, the `Router` (at C++ level) will route to it SCTP user messages from the associated `DataProducer`.
+* Similar to audio/video `Producers` and `Consumers`, it must be possible for the Node.js app running mediasoup to decide which endpoints consume (by means of a `DataConsumer`) from a specific `DataProducer`. Once a `DataConsumer` is created, the `Router` (at C++ level) will route to it SCTP I-DATA chunks from the associated `DataProducer`.
 
-* It must be possible for the Node.js app (the application that integrates mediasoup lib and uses its JS API) to inject SCTP user messages into a mediasoup router so those messages are routed to endpoints via WebRTC DataChannel. And vice-versa: the Node.js app must be able to receive SCTP user messages sent by endpoints to the mediasoup router. To do it, the Node.js app:
+* It must be possible for the Node.js app (the application that integrates mediasoup lib and uses its JS API) to inject SCTP I-DATA chunks into a mediasoup router so those messages are routed to endpoints via WebRTC DataChannel. And vice-versa: the Node.js app must be able to receive SCTP packets sent by endpoints to the mediasoup router. To do it, the Node.js app:
   - must create a `PlainRtpTransport` in the mediasoup router,
   - must call `produce()` on it with appropriate arguments to create a `DataProducer` instance,
-  - must create a UDP+SCTP client that sends (and/or receives) SCTP packets (with the announced `id`) to the IP:port of the previously created mediasoup `PlainRtpTransport`.
+  - must create a UDP+SCTP client that sends (and/or receives) SCTP packets (with the announced `stream_id`) to the IP:port of the previously created mediasoup `PlainRtpTransport`.
+    + The `sctp_port` must have a hardcoded value to demux it with RTP, RTCP, STUN and DTLS.
 
 * Such a "UDP+SCTP client" could be a Node.js library/module which, for example, uses the Node.js UDP stack plus the [node-sctp](https://github.com/latysheff/node-sctp) or [@nodertc/sctp](https://github.com/nodertc/sctp) Node.js libraries.
   - Of course, we (the mediasoup team) will provide developers with such a client, probably as a separate library.
@@ -85,7 +86,7 @@ As per now there are three C or C++ SCTP stacks out there we can consider:
 * [ ] [draft-ietf-rtcweb-transports](https://tools.ietf.org/html/draft-ietf-rtcweb-transports): Transports for WebRTC
 * [ ] [draft-ietf-rtcweb-data-channel](https://tools.ietf.org/html/draft-ietf-rtcweb-data-channel): WebRTC Data Channels
 * [ ] [draft-ietf-rtcweb-data-protocol](https://tools.ietf.org/html/draft-ietf-rtcweb-data-protocol): WebRTC Data Channel Establishment Protocol
-  - This is for in-band DataChannel (pair of send & recv SCTP streams with same `id` over the same STCP association). We (mediasoup) may prefer to use out-of-band negotiation (so DataChannel `id` and other parameters are exchanged between client and server via signaling).
+  - This is for in-band DataChannel (pair of send & recv SCTP streams with same `stream_id` over the same STCP association). We (mediasoup) may prefer to use out-of-band negotiation (so DataChannel `stream_id` and other parameters are exchanged between client and server via signaling).
 * [ ] [draft-ietf-mmusic-sctp-sdp](https://tools.ietf.org/html/draft-ietf-mmusic-sctp-sdp): SDP Offer/Answer Procedures For SCTP over DTLS
   - **Q:** It's not clear to me which endpoint (DTLS client? DLTS server?) sends the SCTP INIT message. Section 9.3 says "When an SCTP association is established, both SCTP endpoints MUST initiate the SCTP association (i.e. both SCTP endpoints take the 'active' role)". I don't understand it at all. Isn't the SCTP association established with the INIT chunk?
   - **R:** The SCTP association is just determined by the SCTP ports negotiated in the SDP O/A (plus 'max-message-size', etc), so it "just" exists. Both endpoints must "initiate" it (via SCTP INIT) to setup the initial TSN and so on.
