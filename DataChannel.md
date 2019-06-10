@@ -47,6 +47,7 @@ The DataChannel design and exposed API must follow the principles of the already
 * Such a "UDP+SCTP client" could be a Node.js library/module which, for example, uses the Node.js UDP stack plus the [node-sctp](https://github.com/latysheff/node-sctp) or [@nodertc/sctp](https://github.com/nodertc/sctp) Node.js libraries.
   - Of course, we (the mediasoup team) will provide developers with such a client, probably as a separate library.
   - The [node-sctp](https://github.com/latysheff/node-sctp) can, indeed, send SCTP packets over UDP: [example](https://github.com/latysheff/node-sctp/blob/master/examples/udp.js).
+  - Since Chrome does not allow SCTP messages bigger than 256KB (**sad!!!**) we may need to tell the application to use [chunked-dc-js](https://github.com/saltyrtc/chunked-dc-js) (credits to @@lgrahl).
 
 
 ## Issues
