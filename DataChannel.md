@@ -3,6 +3,8 @@ Here the roadmap for adding DataChannel support to mediasoup. It includes a prel
 
 ## Architecture
 
+*UPDATE:* Unfortunately this cool design is not possible due to `usrsctp` (no SCTP I-DATA support) and Chrome (which limits max SCTP message size to 256 KB). So mediasoup must route full SCTP messages from `DataProducers` to `DataConsumers` and not SCTP I-DATA chunks.
+
 The DataChannel design and exposed API must follow the principles of the already exiting audio/video `Producer` and `Consumer` [design in mediasoup v3](https://mediasoup.org/documentation/v3/mediasoup/design/#architecture). So, the DataChannel design must conform to the following requirements:
 
 * The DataChannel message unit is a SCTP I-DATA chunk (in the same way, the message unit in audio/video is a RTP packet).
