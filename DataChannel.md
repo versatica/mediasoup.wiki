@@ -121,8 +121,6 @@ As per now there are the following C or C++ SCTP stacks out there we can conside
 
 * Create our own stack, which is the only one that can implement the design above (based on STCP I-DATA chunk routing instead of SCTP message routing).
 
-* [medooze/libdatachannels](https://github.com/medooze/libdatachannels), whose API matches the most what we need (single thread, and provides an API to send and receive packets by letting the external application manage the socket, timers, the DTLS, etc). Unfortunately it's nor finished neither active.
-
 * [sctplab/usrsctp](https://github.com/sctplab/usrsctp), the "SCTP stack". Used by libwebrtc, Janus among many others. Problems:
   - It's multi-thread ([question](https://github.com/sctplab/usrsctp/issues/37)). We need a single-thread stack.
   - There is a [Pull Request](https://github.com/sctplab/usrsctp/pull/38) that makes it single thread, but was not merged.
@@ -130,13 +128,21 @@ As per now there are the following C or C++ SCTP stacks out there we can conside
   - I also do not like the idea of integrating a library with more than 50 open issues, some of them definitively relevant as a [memory leak](https://github.com/sctplab/usrsctp/issues/255).
   - It does not provide a GYP file, so we should do it (plus PR of course).
 
-* And then there is [rawrtc/rawrtc-data-channel](https://github.com/rawrtc/rawrtc-data-channel/), which is a layer on top of usrsctp which, somehow, hiddes its multi-thread nature. Problems:
-  - It depends on usrsctp, so same concerns as above apply (however my concerns could be wrong).
-  - It also depends on re and rew C libraries (due the usage of some helpers and utils included in them). Not a super big problem, but I don't like the idea of having mediasoup depend on a C library that implements SIP, WebSocket, DNS, HTTP, etc.
+* [usrsctp-neat](https://github.com/NEAT-project/usrsctp-neat/tree/usrsctpForNeat/), which is a fork of `usrsctp` with same changes to make it single thread (which is far from perfect). Unfortunately it's not maintained at all and it does not merge new commits in the main stream project (`sctplab/usrsctp`).
+
+* [rawrtc/rawrtc-data-channel](https://github.com/rawrtc/rawrtc-data-channel/), which is a layer on top of `usrsctp-neat`. Problems:
+  - It depends on `usrsctp-neat`, so same concerns as above apply.
+  - It also depends on `re` and `rew` C libraries (due the usage of some helpers and utils included in them). Not a super big problem, but I don't like the idea of having mediasoup depend on a C library that implements SIP, WebSocket, DNS, HTTP, etc.
   - It depends on `meson` and `ninja` for the building stage. This is a no-go for mediasoup. Users of mediasoup are supposed to just run `npm install mediasoup` and they are done. The `"postinstall": "make -C worker"` in `package.json` builds the mediasoup C++ code and its C/C++ deps (included in the source) by using `gyp` (which is also included in the package). All C/C++ dependencies of mediasoup include GYP files.
-  - In other words, we should create GYP files for rawrtc-data-channel, usrsctp, re and rew libraries...
+  - In other words, we should create GYP files for `rawrtc-data-channel`, `usrsctp-neat`, `re` and `rew` libraries...
+
+* [medooze/libdatachannels](https://github.com/medooze/libdatachannels), whose API matches the most what we need (single thread, and provides an API to send and receive packets by letting the external application manage the socket, timers, the DTLS, etc). Unfortunately it's nor finished neither active.
 
 * Another option is coding our own stack. Not desirable, but we have a clear design and whichever C/C++ SCTP stack we choose (or build) must conform to it.
+
+### Final Decision
+
+We are gonna fork `sctplab/usrsctp`, make it single thread (as `usrsctp-neat` and a PR do) and add GYP support.
 
 
 ## Specifications
