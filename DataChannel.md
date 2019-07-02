@@ -165,3 +165,76 @@ We are gonna fork `sctplab/usrsctp`, make it single thread (as `usrsctp-neat` an
   - Provides limited retransmission policy (limiting the number of retransmissions).
 * [RFC 8260](https://tools.ietf.org/html/rfc8260): Stream Schedulers and User Message Interleaving for SCTP
 * [RFC 8261](https://tools.ietf.org/html/rfc8261): DTLS Encapsulation of SCTP Packets
+
+
+## TODO
+
+### Unreliability, max retransmit time/life
+
+SctpAssociation.cpp`: handle unreliability, max retransmit time/life, etc:
+
+```c++
+// TODO: use SctpStreamParameters to indicate reliability:
+// https://tools.ietf.org/html/rfc3758
+spa.sendv_prinfo.pr_policy = SCTP_PR_SCTP_NONE;
+spa.sendv_prinfo.pr_value  = 0;
+```
+
+### Firefox 69 connection issue
+
+In Firefox Nightly (69) the STCP association fails! The browser `dataChannel.readyState` is always "connecting". even if in the server it's "connected".
+- So Firefox cannot send DC messages because it requires to be "open".
+- However Firefox can perfectly receive DC messages in its DataConsumer even if the `dataChannel.readyState` is "connecting". :)
+- Known issue! https://bugzilla.mozilla.org/show_bug.cgi?id=1562341
+
+
+### SCTP stream/msg priority
+
+Does it exist? must use it? Currently we do not signal it but could do it.
+
+
+### SCTP in/out numbers:
+
+* When Chrome connects:
+```
+RTC::SctpAssociation::OnUsrSctpReceiveSctpNotification() | SCTP association connected, streams [in:1024, out:1024]
+```
+
+* When Firefox connects:
+```
+RTC::SctpAssociation::OnUsrSctpReceiveSctpNotification() | SCTP association connected, streams [in:256, out:2048]
+```
+
+(in Nightly 69 it's "in:16, out:2048"!!! as shown in the above reported [issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1562341))
+
+However, Firefox allows calling `pc.createDataChannel()` with `id` > 2048 ¿¿?¿?¿?
+
+May be Firefox lies!
+
+
+### node-sctp limitations
+
+* No STREAM RESET, so when any of its DataConsumers is closed we get:
+```
+RTC::SctpAssociation::ResetOutgoingSctpStream() | usrsctp_setsockopt(SCTP_RESET_STREAMS) failed: Operation not supported on socket
+```
+
+We should be able to check STREAM RESET support (before trying to use it) by using `usrsctp_getsockopt()`:
+```c++
+static char buffer[4096];
+static socklen_t bufferLen;
+
+int ret;
+
+// Check if SCTP_RESET_STREAMS has been negotiated.
+ret = usrsctp_getsockopt(this->socket, IPPROTO_SCTP, SCTP_RESET_STREAMS, buffer, &bufferLen);
+
+MS_DUMP(
+  "------ usrsctp_getsockopt() [ret:%d, buffer:%s]",
+  ret, std::string(buffer, bufferLen).c_str());
+```
+
+However it always returns -1, even for Chrome/Firefox who do support it.
+
+* Issue reported: https://github.com/sctplab/usrsctp/issues/322
+* As Lennart said, we may [check supported extensions during SCTP handshake](https://github.com/rawrtc/rawrtc-data-channel/blob/c9fe19915a4e7342ed29cf2d66c78c2fbb2e7a4a/src/sctp_transport/transport.c#L773) and store it in a member (`this->reConfigSupported = true`).
