@@ -237,4 +237,5 @@ MS_DUMP(
 However it always returns -1, even for Chrome/Firefox who do support it.
 
 * Issue reported: https://github.com/sctplab/usrsctp/issues/322
+* As Lennart said, the [table](https://github.com/sctplab/usrsctp/blob/e111d19dd609d93a91a60c07a3d3ce26922688b6/Manual.md#socket-options-supported-by-usrsctp) in the usrsctp documentation says that such a extension is not readable :(
 * As Lennart said, we may [check supported extensions during SCTP handshake](https://github.com/rawrtc/rawrtc-data-channel/blob/c9fe19915a4e7342ed29cf2d66c78c2fbb2e7a4a/src/sctp_transport/transport.c#L773) and store it in a member (`this->reConfigSupported = true`).
