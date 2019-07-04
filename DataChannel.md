@@ -169,73 +169,11 @@ We are gonna fork `sctplab/usrsctp`, make it single thread (as `usrsctp-neat` an
 
 ## TODO
 
-### Unreliability, max retransmit time/life
+* Firefox 69 issue: Working on it and there is also a fix in FF side: https://bugzilla.mozilla.org/show_bug.cgi?id=1562341
 
-SctpAssociation.cpp`: handle unreliability, max retransmit time/life, etc:
+* In `SctpAssociation.cpp`: // TODO: Convert this to MS_DEBUG_DEV.
 
-```c++
-// TODO: use SctpStreamParameters to indicate reliability:
-// https://tools.ietf.org/html/rfc3758
-spa.sendv_prinfo.pr_policy = SCTP_PR_SCTP_NONE;
-spa.sendv_prinfo.pr_value  = 0;
+* Cannot log so much:
 ```
-
-### Firefox 69 connection issue
-
-In Firefox Nightly (69) the STCP association fails! The browser `dataChannel.readyState` is always "connecting". even if in the server it's "connected".
-- So Firefox cannot send DC messages because it requires to be "open".
-- However Firefox can perfectly receive DC messages in its DataConsumer even if the `dataChannel.readyState` is "connecting". :)
-- Known issue! https://bugzilla.mozilla.org/show_bug.cgi?id=1562341
-
-
-### SCTP stream/msg priority
-
-Does it exist? must use it? Currently we do not signal it but could do it.
-
-
-### SCTP in/out numbers:
-
-* When Chrome connects:
+mediasoup:worker[pid:87241] RTC::SctpAssociation::OnUsrSctpReceiveSctpNotification() | SCTP stream reset event [flags:2, i|o:false|true, stream ids:802, 803, 804, 805, 806, 807, 808, 809, 810, 811, 812, 813, 814, 815, 816, 817, 818, 819, 820, 821, 822, 823, 824, 825, 826, 827, 828, 829, 830, 831, 832, 833, 834, 835, 836, 837, 838, 839, 840, 841, 842, 843, 844, 845, 846, 847, 848, 849, 850, 851, 852, 853, 854, 855, 856, 857, 858, 859, 860, 861, 862, 863, 864, 865, 866, 867, 868, 869, 870, 871, 872, 873, 874, 875, 876, 877, 878, 879, 880, 881, 882, 883, 884, 885, 886, 887, 888, 889, 890, 891, 892, 893, 894, 895, 896, 897, 898, 899, 900, 901, 902, 903, 904, 905, 906, 907, 908, 909, 910, 911, 912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925, 926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 940, 941, 942, 943, 944, 945, 946, 947, 948, 949, 950, 951, 952, 953, 954, 955, 956, 957, 958, 959, 960, 961, 962, 963, 964, 965, 966, 967, 968, 969, 970, 971, 972, 973, 974, 975, 976, 977, 978, 979, 980, 981, 982, 983, 984, 985, 986, 987, 988, 989, 990, 991, 992, 993, 994, 995, 996, 997, 998, 999, 1000, 1001]
 ```
-RTC::SctpAssociation::OnUsrSctpReceiveSctpNotification() | SCTP association connected, streams [in:1024, out:1024]
-```
-
-* When Firefox connects:
-```
-RTC::SctpAssociation::OnUsrSctpReceiveSctpNotification() | SCTP association connected, streams [in:256, out:2048]
-```
-
-(in Nightly 69 it's "in:16, out:2048"!!! as shown in the above reported [issue](https://bugzilla.mozilla.org/show_bug.cgi?id=1562341))
-
-However, Firefox allows calling `pc.createDataChannel()` with `id` > 2048 ¿¿?¿?¿?
-
-May be Firefox lies!
-
-
-### node-sctp limitations
-
-* No STREAM RESET, so when any of its DataConsumers is closed we get:
-```
-RTC::SctpAssociation::ResetOutgoingSctpStream() | usrsctp_setsockopt(SCTP_RESET_STREAMS) failed: Operation not supported on socket
-```
-
-We should be able to check STREAM RESET support (before trying to use it) by using `usrsctp_getsockopt()`:
-```c++
-static char buffer[4096];
-static socklen_t bufferLen;
-
-int ret;
-
-// Check if SCTP_RESET_STREAMS has been negotiated.
-ret = usrsctp_getsockopt(this->socket, IPPROTO_SCTP, SCTP_RESET_STREAMS, buffer, &bufferLen);
-
-MS_DUMP(
-  "------ usrsctp_getsockopt() [ret:%d, buffer:%s]",
-  ret, std::string(buffer, bufferLen).c_str());
-```
-
-However it always returns -1, even for Chrome/Firefox who do support it.
-
-* Issue reported: https://github.com/sctplab/usrsctp/issues/322
-* As Lennart said, the [table](https://github.com/sctplab/usrsctp/blob/e111d19dd609d93a91a60c07a3d3ce26922688b6/Manual.md#socket-options-supported-by-usrsctp) in the usrsctp documentation says that such a extension is not readable :(
-* As Lennart said, we may [check supported extensions during SCTP handshake](https://github.com/rawrtc/rawrtc-data-channel/blob/c9fe19915a4e7342ed29cf2d66c78c2fbb2e7a4a/src/sctp_transport/transport.c#L773) and store it in a member (`this->reConfigSupported = true`).
