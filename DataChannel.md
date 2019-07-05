@@ -169,8 +169,4 @@ We are gonna fork `sctplab/usrsctp`, make it single thread (as `usrsctp-neat` an
 
 ## TODO
 
-* node-sctp PPID stuff. Reported.
-
-* Firefox 69 issue: Working on it and there is also a fix in FF side: https://bugzilla.mozilla.org/show_bug.cgi?id=1562341
-
-* ADD STREAM STUFF.
+* Firefox 69 issue: https://bugzilla.mozilla.org/show_bug.cgi?id=1562341
