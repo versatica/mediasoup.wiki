@@ -165,8 +165,3 @@ We are gonna fork `sctplab/usrsctp`, make it single thread (as `usrsctp-neat` an
   - Provides limited retransmission policy (limiting the number of retransmissions).
 * [RFC 8260](https://tools.ietf.org/html/rfc8260): Stream Schedulers and User Message Interleaving for SCTP
 * [RFC 8261](https://tools.ietf.org/html/rfc8261): DTLS Encapsulation of SCTP Packets
-
-
-## TODO
-
-* Firefox 69 issue: https://bugzilla.mozilla.org/show_bug.cgi?id=1562341
