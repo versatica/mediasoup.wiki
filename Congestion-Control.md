@@ -12,7 +12,7 @@
 
 * [ ] [draft-ietf-rmcat-gcc](https://tools.ietf.org/html/draft-ietf-rmcat-gcc): A Google Congestion Control Algorithm for Real-Time Communication
 * [ ] [draft-ietf-rmcat-nada](https://tools.ietf.org/html/draft-ietf-rmcat-nada): NADA: A Unified Congestion Control Scheme for Real-Time Media
-* [ ] [draft-ietf-rmcat-scream-cc](https://tools.ietf.org/html/draft-ietf-rmcat-scream-cc): Self-Clocked Rate Adaptation for Multimedia
+* [ ] [RFC 8298](https://datatracker.ietf.org/doc/html/rfc8298): Self-Clocked Rate Adaptation for Multimedia
 
 ### Receiver side bitrate estimation algorithms
 
