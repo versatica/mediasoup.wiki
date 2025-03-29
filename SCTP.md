@@ -12,3 +12,4 @@
 
 - "Stream Control Transmission Protocol (SCTP)": https://tnlandforms.us/ornlwww/netperf/sctp.html
 - "SCTP state machine": https://tnlandforms.us/ornlwww/netperf/SCTPstate.png
+- SCTP implementation in TypeScript: https://github.com/shinyoshiaki/werift-webrtc/blob/develop/packages/sctp/src/sctp.ts
