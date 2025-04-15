@@ -3,7 +3,6 @@
 - [ ] [RFC 9260](https://datatracker.ietf.org/doc/html/rfc9260): Stream Control Transmission Protocol (SCTP)
 - [ ] [RFC 9653](https://datatracker.ietf.org/doc/html/rfc9653): Zero Checksum for SCTP
   - It defines **Zero Checksum Acceptable Chunk Parameter** (Type = 0x8001 | 32769).
-- [ ] [RFC 7053](https://datatracker.ietf.org/doc/html/rfc7053): SACK-IMMEDIATELY Extension for SCTP
 - [ ] [RFC 6525](https://datatracker.ietf.org/doc/html/rfc6525): SCTP Stream Reconfiguration
   - It defines chunks and parameters.
 - [ ] [RFC 4895](https://datatracker.ietf.org/doc/html/rfc4895): Authenticated Chunks for SCTP
