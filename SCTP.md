@@ -11,6 +11,21 @@
   - Parameter Type 16: Re-configuration Response Parameter
   - Parameter Type 17: Add Outgoing Streams Request Parameter
   - Parameter Type 18: Add Incoming Streams Request Parameter
+- [ ] [RFC 5061](https://datatracker.ietf.org/doc/html/rfc5061): SCTP Dynamic Address Reconfiguration
+  - Chunk Type 0xC1: Address Configuration Change Chunk (ASCONF)
+  - Chunk Type 0x80: Address Configuration Acknowledgment (ASCONF-ACK)
+  - Parameter Type 0x8008: Supported Extensions
+  - Parameter Type 0xC001: Add IP Address
+  - Parameter Type 0xC002: Delete IP Address
+  - Parameter Type 0xC003: Error Cause Indication
+  - Parameter Type 0xC004: Set Primary Address
+  - Parameter Type 0xC005: Success Indication
+  - Parameter Type 0xC006: Adaptation Layer Indication
+  - Error Cause 0x00A0: Request to Delete Last Remaining IP Address
+  - Error Cause 0x00A1: Operation Refused Due to Resource Shortage
+  - Error Cause 0x00A2: Request to Delete Source IP Address
+  - Error Cause 0x00A3: Association Aborted Due to Illegal ASCONF-ACK
+  - Error Cause 0x00A4: Request Refused - No Authorization
 - [ ] [RFC 4895](https://datatracker.ietf.org/doc/html/rfc4895): Authenticated Chunks for SCTP
   - Chunk Type 15: Authentication Chunk
   - Parameter Type 32770 (0x8002): Random                             
