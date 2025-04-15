@@ -12,7 +12,11 @@
   - Parameter Type 17: Add Outgoing Streams Request Parameter
   - Parameter Type 18: Add Incoming Streams Request Parameter
 - [ ] [RFC 4895](https://datatracker.ietf.org/doc/html/rfc4895): Authenticated Chunks for SCTP
-   - It defines chunk type 192 (Authenticated Chunk).
+  - Chunk Type 15: Authentication Chunk
+  - Parameter Type 32770 (0x8002): Random                             
+  - Parameter Type 32771 (0x8003): Chunk List                         
+  - Parameter Type 32772 (0x8004): Requested HMAC Algorithm Parameter 
+  - Error Cause 261 (0x0105): Unsupported HMAC Identifier
 - [ ] [RFC 3758](https://datatracker.ietf.org/doc/html/rfc3758): SCTP Partial Reliability Extension
    - It defines chunk type 192 (Forward Cumulative TSN).
 - [ ] [RFC 3873](https://datatracker.ietf.org/doc/html/rfc3873): SCTP Management Information Base (MIB)
