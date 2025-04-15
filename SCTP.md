@@ -18,7 +18,8 @@
   - Parameter Type 32772 (0x8004): Requested HMAC Algorithm Parameter 
   - Error Cause 261 (0x0105): Unsupported HMAC Identifier
 - [ ] [RFC 3758](https://datatracker.ietf.org/doc/html/rfc3758): SCTP Partial Reliability Extension
-   - It defines chunk type 192 (Forward Cumulative TSN).
+  - Chunk Type 192: Forward Cumulative TSN
+  - Parameter Type 49152 (0xC000): Forward TSN Supported
 - [ ] [RFC 3873](https://datatracker.ietf.org/doc/html/rfc3873): SCTP Management Information Base (MIB)
 
 ## Resources
