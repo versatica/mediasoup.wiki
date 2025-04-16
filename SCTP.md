@@ -5,6 +5,9 @@ Stream Control Transmission Protocol (SCTP) Parameters: https://www.iana.org/ass
 - [ ] [RFC 9260](https://datatracker.ietf.org/doc/html/rfc9260): Stream Control Transmission Protocol (SCTP)
 - [ ] [RFC 9653](https://datatracker.ietf.org/doc/html/rfc9653): Zero Checksum for SCTP
   - Parameter Type 32769 (0x8001): Zero Checksum Acceptable Parameter
+- [ ] [RFC 8260](https://datatracker.ietf.org/doc/html/rfc8260) Stream Schedulers and User Message Interleaving for SCTP
+  - Chunk Type 64: Payload Data supporting Interleaving (I-DATA)
+  - Chunk Type 194: I-FORWARD-TSN
 - [ ] [RFC 6525](https://datatracker.ietf.org/doc/html/rfc6525): SCTP Stream Reconfiguration
   - Chunk Type 130: Re-configuration Chunk (RE-CONFIG)
   - Parameter Type 13: Outgoing SSN Reset Request Parameter
