@@ -1,5 +1,7 @@
 ## Specifications
 
+Stream Control Transmission Protocol (SCTP) Parameters: https://www.iana.org/assignments/sctp-parameters/sctp-parameters.xhtml
+
 - [ ] [RFC 9260](https://datatracker.ietf.org/doc/html/rfc9260): Stream Control Transmission Protocol (SCTP)
 - [ ] [RFC 9653](https://datatracker.ietf.org/doc/html/rfc9653): Zero Checksum for SCTP
   - Parameter Type 32769 (0x8001): Zero Checksum Acceptable Parameter
