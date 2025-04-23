@@ -7,6 +7,10 @@ Stream Control Transmission Protocol (SCTP) Parameters: https://www.iana.org/ass
 - [ ] [RFC 9653](https://datatracker.ietf.org/doc/html/rfc9653): Zero Checksum for SCTP
   - Parameter Type 32769 (0x8001): Zero Checksum Acceptable Parameter
   - [ ] Parsers and factories.
+- [ ] [RFC 8261](https://datatracker.ietf.org/doc/html/rfc8261) DTLS Encapsulation of SCTP Packets
+  - "The SCTP port numbers are used for multiplexing and demultiplexing the SCTP associations carried over a single DTLS connection."
+  - "The INIT and INIT-ACK chunk MUST NOT contain any IPv4 Address or IPv6 Address parameters."
+  - "The INIT chunk MUST NOT contain the Supported Address Types parameter."
 - [ ] [RFC 8260](https://datatracker.ietf.org/doc/html/rfc8260) Stream Schedulers and User Message Interleaving for SCTP
   - Chunk Type 64: Payload Data supporting Interleaving (I-DATA)
   - Chunk Type 194: I-FORWARD-TSN
@@ -43,6 +47,9 @@ Stream Control Transmission Protocol (SCTP) Parameters: https://www.iana.org/ass
   - Parameter Type 32772 (0x8004): Requested HMAC Algorithm Parameter 
   - Error Cause 261 (0x0105): Unsupported HMAC Identifier
   - [ ] Parsers and factories.
+- [ ] [RFC 4820](https://datatracker.ietf.org/doc/html/rfc4820): Padding Chunk and Parameter for SCTP
+  - Chunk Type 132 (0x84): Padding Chunk (PAD)
+  - Parameter Type 32773 (0x8005): Padding
 - [ ] [RFC 3758](https://datatracker.ietf.org/doc/html/rfc3758): SCTP Partial Reliability Extension
   - Chunk Type 192: Forward Cumulative TSN
   - Parameter Type 49152 (0xC000): Forward TSN Supported
