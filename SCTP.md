@@ -5,7 +5,7 @@ Stream Control Transmission Protocol (SCTP) Parameters: https://www.iana.org/ass
 - [ ] [RFC 9260](https://datatracker.ietf.org/doc/html/rfc9260): Stream Control Transmission Protocol (SCTP)
   - [x] Parsers and factories.
 - [ ] [RFC 9653](https://datatracker.ietf.org/doc/html/rfc9653): Zero Checksum for SCTP
-  - Parameter Type 32769 (0x8001): Zero Checksum Acceptable Parameter
+  - [ ] Parameter Type 32769 (0x8001): Zero Checksum Acceptable Parameter
   - [ ] Parsers and factories.
 - [ ] [RFC 8261](https://datatracker.ietf.org/doc/html/rfc8261): DTLS Encapsulation of SCTP Packets
   - "The SCTP port numbers are used for multiplexing and demultiplexing the SCTP associations carried over a single DTLS connection."
