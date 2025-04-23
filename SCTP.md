@@ -53,7 +53,7 @@ Stream Control Transmission Protocol (SCTP) Parameters: https://www.iana.org/ass
 - [ ] [RFC 3758](https://datatracker.ietf.org/doc/html/rfc3758): SCTP Partial Reliability Extension
   - Chunk Type 192 (0xC0): Forward Cumulative TSN
   - Parameter Type 49152 (0xC000): Forward TSN Supported
-  - [ ] Parsers and factories.
+  - [x] Parsers and factories.
 - [ ] [RFC 3873](https://datatracker.ietf.org/doc/html/rfc3873): SCTP Management Information Base (MIB)
 
 ## Resources
