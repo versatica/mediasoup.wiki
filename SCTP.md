@@ -61,5 +61,6 @@ Stream Control Transmission Protocol (SCTP) Parameters: https://www.iana.org/ass
 ## Resources
 
 - "Stream Control Transmission Protocol (SCTP)": https://tnlandforms.us/ornlwww/netperf/sctp.html
-- "SCTP state machine": https://tnlandforms.us/ornlwww/netperf/SCTPstate.png
+- SCTP state machine: https://tnlandforms.us/ornlwww/netperf/SCTPstate.png
+- Google `dcSCTP` library: https://webrtc.googlesource.com/src//+/c7b690272d85861a23d2f2688472971ecd3585f8/net/dcsctp/packet/
 - SCTP implementation in TypeScript: https://github.com/shinyoshiaki/werift-webrtc/blob/develop/packages/sctp/src/sctp.ts
