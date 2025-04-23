@@ -40,6 +40,8 @@ Stream Control Transmission Protocol (SCTP) Parameters: https://www.iana.org/ass
   - Error Cause 163 (0x00A3): Association Aborted Due to Illegal ASCONF-ACK
   - Error Cause 164 (0x00A4): Request Refused - No Authorization
   - [ ] Parsers and factories.
+    - `SupportedExtensionsChunkParameter` done.
+    - Unclear whether other chunks, parameters and error causes are needed for DataChannel.
 - [ ] [RFC 4895](https://datatracker.ietf.org/doc/html/rfc4895): Authenticated Chunks for SCTP
   - Chunk Type 15 (0x000F): Authentication Chunk
   - Parameter Type 32770 (0x8002): Random                             
