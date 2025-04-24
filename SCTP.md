@@ -16,7 +16,7 @@ Stream Control Transmission Protocol (SCTP) Parameters: https://www.iana.org/ass
   - [ ] Logic
 - [RFC 6525](https://datatracker.ietf.org/doc/html/rfc6525): SCTP Stream Reconfiguration
   - [x] Chunk Type 130 (0x82): Re-configuration Chunk (RE-CONFIG)
-  - [ ] Parameter Type 13 (0x0D): Outgoing SSN Reset Request Parameter
+  - [x] Parameter Type 13 (0x0D): Outgoing SSN Reset Request Parameter
   - [ ] Parameter Type 14 (0x0E): Incoming SSN Reset Request Parameter
   - [ ] Parameter Type 15 (0x0F): SSN/TSN Reset Request Parameter
   - [ ] Parameter Type 16 (0x10): Re-configuration Response Parameter
