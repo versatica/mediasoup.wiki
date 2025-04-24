@@ -9,9 +9,7 @@ Stream Control Transmission Protocol (SCTP) Parameters: https://www.iana.org/ass
   - [x] Parameter Type 32769 (0x8001): Zero Checksum Acceptable Parameter
   - [ ] Logic.
 - [ ] [RFC 8261](https://datatracker.ietf.org/doc/html/rfc8261): DTLS Encapsulation of SCTP Packets
-  - "The SCTP port numbers are used for multiplexing and demultiplexing the SCTP associations carried over a single DTLS connection"
-  - "The INIT and INIT-ACK chunk MUST NOT contain any IPv4 Address or IPv6 Address parameters"
-  - "The INIT chunk MUST NOT contain the Supported Address Types parameter"
+  - [ ] Logic
 - [RFC 8260](https://datatracker.ietf.org/doc/html/rfc8260): Stream Schedulers and User Message Interleaving for SCTP
   - [ ] Chunk Type 64 (0x40): Payload Data supporting Interleaving (I-DATA)
   - [ ] Chunk Type 194 (0xC2): I-FORWARD-TSN
