@@ -11,7 +11,7 @@ Stream Control Transmission Protocol (SCTP) Parameters: https://www.iana.org/ass
 - [ ] [RFC 8261](https://datatracker.ietf.org/doc/html/rfc8261): DTLS Encapsulation of SCTP Packets
   - [ ] Logic
 - [RFC 8260](https://datatracker.ietf.org/doc/html/rfc8260): Stream Schedulers and User Message Interleaving for SCTP
-  - [ ] Chunk Type 64 (0x40): Payload Data supporting Interleaving (I-DATA)
+  - [x] Chunk Type 64 (0x40): Payload Data supporting Interleaving (I-DATA)
   - [ ] Chunk Type 194 (0xC2): I-FORWARD-TSN
   - [ ] Logic
 - [RFC 6525](https://datatracker.ietf.org/doc/html/rfc6525): SCTP Stream Reconfiguration
