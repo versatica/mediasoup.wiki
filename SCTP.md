@@ -20,8 +20,8 @@ Stream Control Transmission Protocol (SCTP) Parameters: https://www.iana.org/ass
   - [x] Parameter Type 14 (0x0E): Incoming SSN Reset Request Parameter
   - [x] Parameter Type 15 (0x0F): SSN/TSN Reset Request Parameter
   - [x] Parameter Type 16 (0x10): Re-configuration Response Parameter
-  - [ ] Parameter Type 17 (0x11): Add Outgoing Streams Request Parameter
-  - [ ] Parameter Type 18 (0x12): Add Incoming Streams Request Parameter
+  - [x] Parameter Type 17 (0x11): Add Outgoing Streams Request Parameter
+  - [x] Parameter Type 18 (0x12): Add Incoming Streams Request Parameter
   - [ ] Logic
 - [RFC 5061](https://datatracker.ietf.org/doc/html/rfc5061): SCTP Dynamic Address Reconfiguration
   - [ ] Chunk Type 193 (0xC1): Address Configuration Change Chunk (ASCONF)
