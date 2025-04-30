@@ -11,9 +11,15 @@ Stream Control Transmission Protocol (SCTP) Parameters: https://www.iana.org/ass
 - [ ] [RFC 8261](https://datatracker.ietf.org/doc/html/rfc8261): DTLS Encapsulation of SCTP Packets
   - [ ] Logic
 - [RFC 8832](https://datatracker.ietf.org/doc/html/rfc8832): WebRTC Data Channel Establishment Protocol
-  - [ ] PPID WebRTC DCEP.
+  - [ ] PPID WebRTC DCE: 50.
+  - [ ] Logic.
 - [RFC 8831](https://datatracker.ietf.org/doc/html/rfc8831): WebRTC Data Channels
-  - [ ] SCTP PPIDs.
+  - [ ] PPID WebRTC String: 51.
+  - [ ] PPID WebRTC Binary Partial (deprecated): 52.
+  - [ ] PPID WebRTC Binary: 53.
+  - [ ] PPID WebRTC String Partial (deprecated): 54.
+  - [ ] PPID WebRTC String Empty: 56.
+  - [ ] PPID WebRTC Binary Empty: 57.
   - [ ] Logic.
 - [RFC 8261](https://datatracker.ietf.org/doc/html/rfc8261): DTLS Encapsulation of SCTP Packets
   - [ ] Logic.
