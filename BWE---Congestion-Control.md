@@ -27,6 +27,7 @@
 
 ## Resources
 
+* [webrtchacks: Probing WebRTC Bandwidth Probing – why and how in gcc](https://webrtchacks.com/probing-webrtc-bandwidth-probing-why-and-how-in-gcc/)
 * [Schemes for Multimedia Congestion Control in RTC (by callstats.io)](http://www.callstats.io/2016/11/01/schemes-of-congestion-control/?utm_content=buffer97bc2&utm_medium=social&utm_source=twitter.com&utm_campaign=buffer)
 * [Bandwidth Estimation in WebRTC (and the new Sender Side BWE)](http://www.rtcbits.com/2017/01/bandwidth-estimation-in-webrtc-and-new.html)
 * [Chrome/Firefox/Licode REMB issue](https://groups.google.com/forum/#!topic/discuss-webrtc/pXETZPysNZs)
