@@ -8,5 +8,4 @@
 * [FEC](FEC)
 * [RTX](RTX)
 * [SRTP](SRTP)
-* [DataChannel](DataChannel)
 * [SCTP](SCTP)
